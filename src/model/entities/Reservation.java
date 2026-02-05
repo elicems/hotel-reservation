@@ -38,9 +38,17 @@ public class Reservation {
     public Integer duration(){
         return checkOut.getDayOfMonth() - checkIn.getDayOfMonth();
     }
-    public void updateDates(LocalDate checkIn,LocalDate checkOut){
+    public String updateDates(LocalDate checkIn,LocalDate checkOut) {
+        LocalDate now = LocalDate.now();
+        if (checkIn.isBefore(now) || checkOut.isBefore(now)) {
+            return "Reservation dates for updates must be future dates";
+        }
+        if (!checkOut.isAfter(checkIn)) {
+            return "Check-out must be after check-in";
+        }
         this.checkIn = checkIn;
         this.checkOut = checkOut;
+        return null;
     }
 
     @Override

@@ -36,15 +36,13 @@ public class Program {
             dateCOUT = t.nextLine();
             checkOut = LocalDate.parse(dateCOUT, dtf);
 
-            LocalDate now = LocalDate.now();
-            if (checkIn.isBefore(now) || checkOut.isBefore(now)) {
-                System.out.println("Error in reservation: Reservation dates for updates must be future dates");
-            } else if (!checkOut.isAfter(checkIn)) {
-                System.out.println("Error in reservation: check-out must be after check-in");
-            } else {
-                reservation.updateDates(checkIn, checkOut);
+            String error = reservation.updateDates(checkIn,checkOut);
+            if(error != null){
+                System.out.println("Error in reservation: " + error);
+            }else {
                 System.out.println(reservation);
             }
+
             t.close();
         }
     }
